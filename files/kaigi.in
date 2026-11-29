@@ -163,27 +163,27 @@ kaigi_precmd()
 		return 1
 	fi
 	if [ ! -e "${kaigi_secret_file}" ]; then
-		kaigi_secret=$(/usr/bin/openssl rand -hex 32) || return 1
-		(umask 077; set -C; printf '%s\n' "${kaigi_secret}" > "${kaigi_secret_file}") || return 1
+		kaigi_secret=$(/usr/bin/openssl rand -hex 32) || { kaigi_fail "cannot generate JWT signing secret for ${kaigi_secret_file}; check OpenSSL availability"; return 1; }
+		(umask 077; set -C; printf '%s\n' "${kaigi_secret}" > "${kaigi_secret_file}") || { kaigi_fail "cannot create private secret file ${kaigi_secret_file}; check parent permissions and filesystem space"; return 1; }
 		unset kaigi_secret
 	fi
 	if [ ! -f "${kaigi_secret_file}" ]; then
 		echo "${name}: ${kaigi_secret_file} must be a regular file"
 		return 1
 	fi
-	JWT_SECRET="$(cat "${kaigi_secret_file}")" || return 1
+	JWT_SECRET="$(cat "${kaigi_secret_file}")" || { kaigi_fail "cannot read JWT signing secret file ${kaigi_secret_file}; check permissions and file type"; return 1; }
 	if [ "${#JWT_SECRET}" -lt 32 ]; then
 		echo "${name}: ${kaigi_secret_file} must contain at least 32 characters; generate a strong private JWT signing secret"
 		return 1
 	fi
-	HOST_USERS="$(cat "${KAIGI_CONFIG_DIR}/users")" || return 1
+	HOST_USERS="$(cat "${KAIGI_CONFIG_DIR}/users")" || { kaigi_fail "cannot read local accounts from ${KAIGI_CONFIG_DIR}/users; check permissions and file type"; return 1; }
 	export JWT_SECRET HOST_USERS
-	kaigi_ready_dir=$(mktemp -d "${kaigi_session_dir}/startup.XXXXXX") || return 1
+	kaigi_ready_dir=$(mktemp -d "${kaigi_session_dir}/startup.XXXXXX") || { kaigi_fail "cannot create readiness directory below ${kaigi_session_dir}; check parent permissions and filesystem space"; return 1; }
 	trap 'kaigi_ready_cleanup' 0
 	trap 'exit 1' HUP INT TERM
-	chown "${kaigi_run_user}:${kaigi_run_group}" "${kaigi_ready_dir}" || return 1
+	chown "${kaigi_run_user}:${kaigi_run_group}" "${kaigi_ready_dir}" || { kaigi_fail "cannot assign readiness directory ${kaigi_ready_dir} to ${kaigi_run_user}:${kaigi_run_group}; verify root privileges and service accounts"; return 1; }
 	KAIGI_READY_FILE="${kaigi_ready_dir}/ready.json"
-	KAIGI_STARTUP_NONCE=$(/usr/bin/openssl rand -hex 16) || return 1
+	KAIGI_STARTUP_NONCE=$(/usr/bin/openssl rand -hex 16) || { kaigi_fail "cannot generate readiness nonce; check OpenSSL availability"; return 1; }
 	KAIGI_SERVICE=1
 	export KAIGI_READY_FILE KAIGI_STARTUP_NONCE KAIGI_SERVICE
 
@@ -200,8 +200,8 @@ kaigi_precmd()
 		echo "${name}: rotation entry ${kaigi_rotation} must not be a symlink"
 		return 1
 	fi
-	(umask 022; printf '%s\t640\t7\t1000\t*\tJC\t%s\n' "${kaigi_log_dir}/kaigi.log" "${kaigi_supervisor_pidfile}" > "${kaigi_rotation}") || return 1
-	cd "%%WWWDIR%%" || return 1
+	(umask 022; printf '%s\t640\t7\t1000\t*\tJC\t%s\n' "${kaigi_log_dir}/kaigi.log" "${kaigi_supervisor_pidfile}" > "${kaigi_rotation}") || { kaigi_fail "cannot write log-rotation entry ${kaigi_rotation}; check permissions and filesystem space"; return 1; }
+	cd "%%WWWDIR%%" || { kaigi_fail "cannot enter application directory %%WWWDIR%%; verify the package and directory permissions"; return 1; }
 }
 
 kaigi_stopped()
@@ -210,7 +210,7 @@ kaigi_stopped()
 	for kaigi_check_file in "${pidfile}" "${kaigi_supervisor_pidfile}"; do
 		[ ! -L "${kaigi_check_file}" ] || { kaigi_fail "PID file ${kaigi_check_file} must not be a symlink; inspect it before cleanup"; return 1; }
 		[ -e "${kaigi_check_file}" ] || continue
-		kaigi_check_pid=$(cat "${kaigi_check_file}") || return 1
+		kaigi_check_pid=$(cat "${kaigi_check_file}") || { kaigi_fail "cannot read PID file ${kaigi_check_file}; inspect it before cleanup"; return 1; }
 		case "${kaigi_check_pid}" in ''|*[!0-9]*) kaigi_fail "invalid PID in ${kaigi_check_file}; inspect the file before cleanup"; return 1 ;; esac
 		[ "${kaigi_check_pid}" -gt 1 ] || { kaigi_fail "unsafe PID in ${kaigi_check_file}; inspect the file before cleanup"; return 1; }
 		if kill -0 "${kaigi_check_pid}" 2>/dev/null; then
@@ -241,7 +241,7 @@ kaigi_session_reset()
 	for kaigi_old_ready in "${kaigi_run_dir}"/startup.??????; do
 		[ ! -L "${kaigi_old_ready}" ] || continue
 		[ -d "${kaigi_old_ready}" ] || continue
-		rm -rf -- "${kaigi_old_ready}" || return 1
+		rm -rf -- "${kaigi_old_ready}" || { kaigi_fail "cannot retire old readiness directory ${kaigi_old_ready}; check runtime-directory permissions"; return 1; }
 	done
 	kaigi_directory "${kaigi_session_dir}" 0750 "${kaigi_run_user}" "${kaigi_run_group}"
 }
@@ -249,8 +249,8 @@ kaigi_session_reset()
 kaigi_ready_cleanup()
 {
 	[ -n "${kaigi_ready_dir:-}" ] || return 0
-	[ ! -L "${kaigi_session_dir}" ] && [ ! -L "${kaigi_ready_dir}" ] || return 1
-	rm -f "${kaigi_ready_dir}/ready.json" || return 1
+	[ ! -L "${kaigi_session_dir}" ] && [ ! -L "${kaigi_ready_dir}" ] || { kaigi_fail "readiness cleanup refuses symlinked session/readiness paths (${kaigi_session_dir}, ${kaigi_ready_dir}); inspect the runtime directory"; return 1; }
+	rm -f "${kaigi_ready_dir}/ready.json" || { kaigi_fail "cannot remove readiness receipt ${kaigi_ready_dir}/ready.json; check runtime-directory permissions"; return 1; }
 	if ! rmdir "${kaigi_ready_dir}"; then
 		echo "${name}: could not remove readiness directory: ${kaigi_ready_dir}"
 		return 1
@@ -339,7 +339,7 @@ kaigi_run_instance()
 		# otherwise performs stop/start in subshells and may override status.
 		kaigi_prefix="${kaigi_action%restart}"
 		if ! (run_rc_command "${kaigi_prefix}stop"); then
-			[ -z "$(check_pidfile "${pidfile}" "${procname}")" ] || exit 1
+			[ -z "$(check_pidfile "${pidfile}" "${procname}")" ] || { kaigi_fail "stop failed and PID file ${pidfile} still identifies a live process; inspect the instance log before restarting"; exit 1; }
 		fi
 		(run_rc_command "${kaigi_prefix}start"; kaigi_status=$?; [ "${kaigi_start_failed}" != YES ] || exit 1; exit "${kaigi_status}")
 		exit $?
