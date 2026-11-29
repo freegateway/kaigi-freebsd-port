@@ -270,7 +270,9 @@ test('disabled services do not start normally; onestart explicitly bypasses enab
     const f = fixture();
     try {
         const settings = 'kaigi_enable="NO"\nkaigi_instances="staff"\n';
-        assert.equal(f.run(settings, ['start']).status, 1);
+        const disabled = f.run(settings, ['start']);
+        assert.equal(disabled.status, 1);
+        assert.match(disabled.stdout, /kaigi_enable=YES.*onestart/);
         assert(!fs.existsSync(f.capture));
         assert.equal(f.run(settings, ['onestart']).status, 0);
     } finally { f.cleanup(); }
@@ -345,6 +347,8 @@ test('readiness failure returns nonzero within the configured deadline', () => {
             const result = f.run('kaigi_enable="YES"\nkaigi_instances="staff"\nkaigi_start_timeout=1\n', [action]);
             assert.equal(result.status, 1, action);
             assert.match(result.stdout, /did not become ready/);
+            assert(result.stdout.includes(path.join(f.root, 'log/staff/kaigi.log')));
+            assert.match(result.stdout, /PID file/);
         }
         assert(Date.now() - before < 5000);
     } finally { f.cleanup(); }
