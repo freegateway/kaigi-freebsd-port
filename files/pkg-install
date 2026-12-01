@@ -4,13 +4,13 @@
 case "$2" in
 PRE-INSTALL|POST-INSTALL)
 	if ! pw groupshow kaigi >/dev/null 2>&1; then
-		pw groupadd kaigi || exit 1
+		pw groupadd kaigi || { echo "kaigi: cannot create service group kaigi; verify root privileges and the system group database" >&2; exit 1; }
 	fi
 	if ! pw usershow kaigi >/dev/null 2>&1; then
-		pw useradd kaigi -g kaigi -d /nonexistent -s /usr/sbin/nologin -c 'Kaigi service' -w no || exit 1
+		pw useradd kaigi -g kaigi -d /nonexistent -s /usr/sbin/nologin -c 'Kaigi service' -w no || { echo "kaigi: cannot create unprivileged service account kaigi; verify root privileges and the account database" >&2; exit 1; }
 	fi
-	[ "$(id -u kaigi)" -gt 0 ] && [ "$(id -gn kaigi)" = kaigi ] || exit 1
-	[ "$(pw usershow kaigi | cut -d: -f10)" = /usr/sbin/nologin ] || exit 1
-	getent group kaigi >/dev/null || exit 1
+	[ "$(id -u kaigi)" -gt 0 ] && [ "$(id -gn kaigi)" = kaigi ] || { echo "kaigi: existing account must be unprivileged with primary group kaigi; correct the account before installing" >&2; exit 1; }
+	[ "$(pw usershow kaigi | cut -d: -f10)" = /usr/sbin/nologin ] || { echo "kaigi: service account kaigi must use /usr/sbin/nologin; correct its login shell before installing" >&2; exit 1; }
+	getent group kaigi >/dev/null || { echo "kaigi: cannot resolve service group kaigi; verify the system group database before installing" >&2; exit 1; }
 	;;
 esac

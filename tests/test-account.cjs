@@ -21,6 +21,8 @@ test('package install creates missing accounts, verifies upgrades and rejects mi
         assert.equal(install('PRE-INSTALL').status, 0);
         assert(fs.existsSync(path.join(root, 'user')) && fs.existsSync(path.join(root, 'group')));
         assert.equal(install('POST-INSTALL').status, 0);
-        assert.notEqual(install('PRE-INSTALL', { PRIMARY_GROUP: 'www' }).status, 0);
+        const invalid = install('PRE-INSTALL', { PRIMARY_GROUP: 'www' });
+        assert.notEqual(invalid.status, 0);
+        assert.match(invalid.stderr, /account must be unprivileged with primary group kaigi/);
     } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
