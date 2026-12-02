@@ -1,4 +1,4 @@
-# Locked production dependencies from Kaigi commit f579fa239d77749f17751b2fe01f52848e1c6da4.
+# Locked production dependencies from Kaigi commit cd4a90a96794f6e0baaabf462ddc919e2d7678df.
 # The www/mediasoup port supplies the Node API and native worker.
 # No npm lifecycle scripts are run. Duplicate versions retain lockfile paths.
 
@@ -125,7 +125,7 @@ DISTFILES+=	ee-first-1.1.1.tgz:npm067
 MASTER_SITES+=	https://registry.npmjs.org/encodeurl/-/:npm068
 DISTFILES+=	encodeurl-2.0.0.tgz:npm068
 MASTER_SITES+=	https://registry.npmjs.org/engine.io/-/:npm069
-DISTFILES+=	engine.io-6.6.11.tgz:npm069
+DISTFILES+=	engine.io-6.6.13.tgz:npm069
 MASTER_SITES+=	https://registry.npmjs.org/engine.io-parser/-/:npm070
 DISTFILES+=	engine.io-parser-5.2.3.tgz:npm070
 MASTER_SITES+=	https://registry.npmjs.org/entities/-/:npm293
@@ -367,7 +367,7 @@ DISTFILES+=	node-domexception-1.0.0.tgz:npm186
 MASTER_SITES+=	https://registry.npmjs.org/node-fetch/-/:npm187
 DISTFILES+=	node-fetch-3.3.2.tgz:npm187
 MASTER_SITES+=	https://registry.npmjs.org/nodemailer/-/:npm188
-DISTFILES+=	nodemailer-10.2.1.tgz:npm188
+DISTFILES+=	nodemailer-10.6.2.tgz:npm188
 MASTER_SITES+=	https://registry.npmjs.org/oauth4webapi/-/:npm189
 DISTFILES+=	oauth4webapi-3.8.6.tgz:npm189
 MASTER_SITES+=	https://registry.npmjs.org/object-assign/-/:npm190
@@ -561,7 +561,7 @@ DISTFILES+=	wrappy-1.0.2.tgz:npm285
 MASTER_SITES+=	https://registry.npmjs.org/@types/ws/-/:npm286
 DISTFILES+=	ws-8.18.1.tgz:npm286
 MASTER_SITES+=	https://registry.npmjs.org/ws/-/:npm287
-DISTFILES+=	ws-8.23.0.tgz:npm287
+DISTFILES+=	ws-8.23.1.tgz:npm287
 MASTER_SITES+=	https://registry.npmjs.org/xml-name-validator/-/:npm288
 DISTFILES+=	xml-name-validator-5.0.0.tgz:npm288
 MASTER_SITES+=	https://registry.npmjs.org/xmlchars/-/:npm289
@@ -644,7 +644,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/ecdsa-sig-formatter ecdsa-sig-formatter-1.0.11.tgz \
 		node_modules/ee-first ee-first-1.1.1.tgz \
 		node_modules/encodeurl encodeurl-2.0.0.tgz \
-		node_modules/engine.io engine.io-6.6.11.tgz \
+		node_modules/engine.io engine.io-6.6.13.tgz \
 		node_modules/engine.io-parser engine.io-parser-5.2.3.tgz \
 		node_modules/entities entities-9.0.0.tgz \
 		node_modules/es-abstract es-abstract-1.24.0.tgz \
@@ -761,7 +761,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/negotiator negotiator-0.6.4.tgz \
 		node_modules/node-domexception node-domexception-1.0.0.tgz \
 		node_modules/node-fetch node-fetch-3.3.2.tgz \
-		node_modules/nodemailer nodemailer-10.2.1.tgz \
+		node_modules/nodemailer nodemailer-10.6.2.tgz \
 		node_modules/oauth4webapi oauth4webapi-3.8.6.tgz \
 		node_modules/object-assign object-assign-4.1.1.tgz \
 		node_modules/object-inspect object-inspect-1.13.4.tgz \
@@ -850,7 +850,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/which-collection which-collection-1.0.2.tgz \
 		node_modules/which-typed-array which-typed-array-1.1.19.tgz \
 		node_modules/wrappy wrappy-1.0.2.tgz \
-		node_modules/ws ws-8.23.0.tgz \
+		node_modules/ws ws-8.23.1.tgz \
 		node_modules/xml-name-validator xml-name-validator-5.0.0.tgz \
 		node_modules/xmlchars xmlchars-2.2.0.tgz \
 		node_modules/yallist yallist-5.0.0.tgz
