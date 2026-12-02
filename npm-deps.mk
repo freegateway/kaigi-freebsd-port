@@ -1,4 +1,4 @@
-# Locked production dependencies from Kaigi commit cd4a90a96794f6e0baaabf462ddc919e2d7678df.
+# Locked production dependencies from Kaigi commit 4d4aadd494bd7b2384e2315989becf3feb7ed551.
 # The www/mediasoup port supplies the Node API and native worker.
 # No npm lifecycle scripts are run. Duplicate versions retain lockfile paths.
 
