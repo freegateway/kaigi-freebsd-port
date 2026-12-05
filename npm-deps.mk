@@ -1,4 +1,4 @@
-# Locked production dependencies from Kaigi commit 4d4aadd494bd7b2384e2315989becf3feb7ed551.
+# Locked production dependencies from Kaigi commit fc35026ecea337c9f4e77b00ff27405e4aa0bfa7.
 # The www/mediasoup port supplies the Node API and native worker.
 # No npm lifecycle scripts are run. Duplicate versions retain lockfile paths.
 
@@ -52,8 +52,6 @@ MASTER_SITES+=	https://registry.npmjs.org/call-bound/-/:npm022
 DISTFILES+=	call-bound-1.0.4.tgz:npm022
 MASTER_SITES+=	https://registry.npmjs.org/chokidar/-/:npm023
 DISTFILES+=	chokidar-5.0.0.tgz:npm023
-MASTER_SITES+=	https://registry.npmjs.org/chownr/-/:npm024
-DISTFILES+=	chownr-3.0.0.tgz:npm024
 MASTER_SITES+=	https://registry.npmjs.org/clone/-/:npm025
 DISTFILES+=	clone-2.1.2.tgz:npm025
 MASTER_SITES+=	https://registry.npmjs.org/colors/-/:npm027
@@ -78,8 +76,6 @@ MASTER_SITES+=	https://registry.npmjs.org/@types/cors/-/:npm036
 DISTFILES+=	cors-2.8.17.tgz:npm036
 MASTER_SITES+=	https://registry.npmjs.org/cors/-/:npm037
 DISTFILES+=	cors-2.8.6.tgz:npm037
-MASTER_SITES+=	https://registry.npmjs.org/crypto-js/-/:npm038
-DISTFILES+=	crypto-js-4.2.0.tgz:npm038
 MASTER_SITES+=	https://registry.npmjs.org/@lukeed/csprng/-/:npm039
 DISTFILES+=	csprng-1.1.0.tgz:npm039
 MASTER_SITES+=	https://registry.npmjs.org/data-uri-to-buffer/-/:npm047
@@ -113,7 +109,7 @@ DISTFILES+=	depd-2.0.0.tgz:npm060
 MASTER_SITES+=	https://registry.npmjs.org/destroy/-/:npm061
 DISTFILES+=	destroy-1.2.0.tgz:npm061
 MASTER_SITES+=	https://registry.npmjs.org/dompurify/-/:npm063
-DISTFILES+=	dompurify-3.5.0.tgz:npm063
+DISTFILES+=	dompurify-3.5.1.tgz:npm063
 MASTER_SITES+=	https://registry.npmjs.org/dotenv/-/:npm064
 DISTFILES+=	dotenv-18.0.8.tgz:npm064
 MASTER_SITES+=	https://registry.npmjs.org/dunder-proto/-/:npm065
@@ -180,8 +176,6 @@ MASTER_SITES+=	https://registry.npmjs.org/forwarded/-/:npm095
 DISTFILES+=	forwarded-0.2.0.tgz:npm095
 MASTER_SITES+=	https://registry.npmjs.org/fresh/-/:npm096
 DISTFILES+=	fresh-2.0.0.tgz:npm096
-MASTER_SITES+=	https://registry.npmjs.org/@isaacs/fs-minipass/-/:npm097
-DISTFILES+=	fs-minipass-4.0.1.tgz:npm097
 MASTER_SITES+=	https://registry.npmjs.org/function-bind/-/:npm098
 DISTFILES+=	function-bind-1.1.2.tgz:npm098
 MASTER_SITES+=	https://registry.npmjs.org/function.prototype.name/-/:npm099
@@ -344,10 +338,6 @@ MASTER_SITES+=	https://registry.npmjs.org/mime-types/-/:npm175
 DISTFILES+=	mime-types-2.1.35.tgz:npm175
 MASTER_SITES+=	https://registry.npmjs.org/mime-types/-/:npm176
 DISTFILES+=	mime-types-3.0.2.tgz:npm176
-MASTER_SITES+=	https://registry.npmjs.org/minipass/-/:npm177
-DISTFILES+=	minipass-7.1.3.tgz:npm177
-MASTER_SITES+=	https://registry.npmjs.org/minizlib/-/:npm178
-DISTFILES+=	minizlib-3.1.0.tgz:npm178
 MASTER_SITES+=	https://registry.npmjs.org/ms/-/:npm179
 DISTFILES+=	ms-2.0.0.tgz:npm179
 MASTER_SITES+=	https://registry.npmjs.org/@types/ms/-/:npm180
@@ -367,7 +357,7 @@ DISTFILES+=	node-domexception-1.0.0.tgz:npm186
 MASTER_SITES+=	https://registry.npmjs.org/node-fetch/-/:npm187
 DISTFILES+=	node-fetch-3.3.2.tgz:npm187
 MASTER_SITES+=	https://registry.npmjs.org/nodemailer/-/:npm188
-DISTFILES+=	nodemailer-10.6.2.tgz:npm188
+DISTFILES+=	nodemailer-10.6.3.tgz:npm188
 MASTER_SITES+=	https://registry.npmjs.org/oauth4webapi/-/:npm189
 DISTFILES+=	oauth4webapi-3.8.6.tgz:npm189
 MASTER_SITES+=	https://registry.npmjs.org/object-assign/-/:npm190
@@ -489,7 +479,7 @@ DISTFILES+=	swagger-ui-dist-5.20.2.tgz:npm249
 MASTER_SITES+=	https://registry.npmjs.org/swagger-ui-express/-/:npm250
 DISTFILES+=	swagger-ui-express-5.0.1.tgz:npm250
 MASTER_SITES+=	https://registry.npmjs.org/tar/-/:npm251
-DISTFILES+=	tar-7.5.22.tgz:npm251
+DISTFILES+=	tar-8.1.3.tgz:npm251
 MASTER_SITES+=	https://registry.npmjs.org/tldts/-/:npm252
 DISTFILES+=	tldts-7.4.9.tgz:npm252
 MASTER_SITES+=	https://registry.npmjs.org/tldts-core/-/:npm253
@@ -566,13 +556,10 @@ MASTER_SITES+=	https://registry.npmjs.org/xml-name-validator/-/:npm288
 DISTFILES+=	xml-name-validator-5.0.0.tgz:npm288
 MASTER_SITES+=	https://registry.npmjs.org/xmlchars/-/:npm289
 DISTFILES+=	xmlchars-2.2.0.tgz:npm289
-MASTER_SITES+=	https://registry.npmjs.org/yallist/-/:npm290
-DISTFILES+=	yallist-5.0.0.tgz:npm290
 
 _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/@hapi/hoek hoek-9.3.0.tgz \
 		node_modules/@hapi/topo topo-5.1.0.tgz \
-		node_modules/@isaacs/fs-minipass fs-minipass-4.0.1.tgz \
 		node_modules/@lukeed/csprng csprng-1.1.0.tgz \
 		node_modules/@lukeed/uuid uuid-2.0.1.tgz \
 		node_modules/@scarf/scarf scarf-1.4.0.tgz \
@@ -612,7 +599,6 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/call-bind-apply-helpers call-bind-apply-helpers-1.0.2.tgz \
 		node_modules/call-bound call-bound-1.0.4.tgz \
 		node_modules/chokidar chokidar-5.0.0.tgz \
-		node_modules/chownr chownr-3.0.0.tgz \
 		node_modules/clone clone-2.1.2.tgz \
 		node_modules/colors colors-1.4.0.tgz \
 		node_modules/combined-stream combined-stream-1.0.8.tgz \
@@ -625,7 +611,6 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/cookie cookie-0.7.2.tgz \
 		node_modules/cookie-signature cookie-signature-1.2.2.tgz \
 		node_modules/cors cors-2.8.6.tgz \
-		node_modules/crypto-js crypto-js-4.2.0.tgz \
 		node_modules/data-uri-to-buffer data-uri-to-buffer-4.0.1.tgz \
 		node_modules/data-urls data-urls-8.0.0.tgz \
 		node_modules/data-view-buffer data-view-buffer-1.0.2.tgz \
@@ -638,7 +623,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/delayed-stream delayed-stream-1.0.0.tgz \
 		node_modules/depd depd-2.0.0.tgz \
 		node_modules/destroy destroy-1.2.0.tgz \
-		node_modules/dompurify dompurify-3.5.0.tgz \
+		node_modules/dompurify dompurify-3.5.1.tgz \
 		node_modules/dotenv dotenv-18.0.8.tgz \
 		node_modules/dunder-proto dunder-proto-1.0.1.tgz \
 		node_modules/ecdsa-sig-formatter ecdsa-sig-formatter-1.0.11.tgz \
@@ -755,13 +740,11 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/mediasoup-client mediasoup-client-3.26.0.tgz \
 		node_modules/mime-db mime-db-1.54.0.tgz \
 		node_modules/mime-types mime-types-3.0.2.tgz \
-		node_modules/minipass minipass-7.1.3.tgz \
-		node_modules/minizlib minizlib-3.1.0.tgz \
 		node_modules/ms ms-2.1.3.tgz \
 		node_modules/negotiator negotiator-0.6.4.tgz \
 		node_modules/node-domexception node-domexception-1.0.0.tgz \
 		node_modules/node-fetch node-fetch-3.3.2.tgz \
-		node_modules/nodemailer nodemailer-10.6.2.tgz \
+		node_modules/nodemailer nodemailer-10.6.3.tgz \
 		node_modules/oauth4webapi oauth4webapi-3.8.6.tgz \
 		node_modules/object-assign object-assign-4.1.1.tgz \
 		node_modules/object-inspect object-inspect-1.13.4.tgz \
@@ -818,7 +801,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/supports-color supports-color-11.0.0.tgz \
 		node_modules/swagger-ui-dist swagger-ui-dist-5.20.2.tgz \
 		node_modules/swagger-ui-express swagger-ui-express-5.0.1.tgz \
-		node_modules/tar tar-7.5.22.tgz \
+		node_modules/tar tar-8.1.3.tgz \
 		node_modules/tldts tldts-7.4.9.tgz \
 		node_modules/tldts-core tldts-core-7.4.9.tgz \
 		node_modules/toidentifier toidentifier-1.0.1.tgz \
@@ -852,5 +835,4 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/wrappy wrappy-1.0.2.tgz \
 		node_modules/ws ws-8.23.1.tgz \
 		node_modules/xml-name-validator xml-name-validator-5.0.0.tgz \
-		node_modules/xmlchars xmlchars-2.2.0.tgz \
-		node_modules/yallist yallist-5.0.0.tgz
+		node_modules/xmlchars xmlchars-2.2.0.tgz
