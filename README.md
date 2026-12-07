@@ -16,7 +16,7 @@ The filter and PF/IPFW setup README install under
 
 Copy this port into `www/kaigi` in your ports tree or Poudriere overlay, then
 build and test `www/kaigi` using your usual Poudriere configuration. The port
-requires `www/mediasoup` version 3.33.0 or newer and Node.js 24.
+requires `www/mediasoup` version 3.34.0 or newer and Node.js 24.
 
 The service is `kaigi`; every instance's settings live under
 `/usr/local/etc/kaigi/NAME/`.
