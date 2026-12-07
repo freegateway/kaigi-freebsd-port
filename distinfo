@@ -1,4 +1,4 @@
-TIMESTAMP = 1796448788
+TIMESTAMP = 1796620324
 SHA256 (kaigi/accepts-1.3.8.tgz) = bf189aca3f8278229fc71526b8d5d2bae42e9eb2dae4992f2d3a944d32d06d75
 SIZE (kaigi/accepts-1.3.8.tgz) = 5403
 SHA256 (kaigi/accepts-2.0.0.tgz) = 173d915f7d88df8cd4db2129a030c3b1c9cafd3b7aee5b89465bf3ad18372542
@@ -171,8 +171,8 @@ SHA256 (kaigi/formula-3.0.1.tgz) = e1499a9ba6e64a6e821032e7aa40abc85de0a3b378368
 SIZE (kaigi/formula-3.0.1.tgz) = 4739
 SHA256 (kaigi/forwarded-0.2.0.tgz) = 9b5a5de95fb85fcb58db5e4fcd94ce8ab9f0476d02202e20a5225cec60431c99
 SIZE (kaigi/forwarded-0.2.0.tgz) = 2696
-SHA256 (kaigi/freegateway-kaigi-0.8.21-fc35026ecea337c9f4e77b00ff27405e4aa0bfa7_GH0.tar.gz) = a14529aab2f65e2c0c38ece1fe1f2bf6f542fa66759ba9cde7aac1b0f79d8038
-SIZE (kaigi/freegateway-kaigi-0.8.21-fc35026ecea337c9f4e77b00ff27405e4aa0bfa7_GH0.tar.gz) = 68736565
+SHA256 (kaigi/freegateway-kaigi-0.8.22-dd57f5b210ac36cb4e11460584c18e12c9177c5f_GH0.tar.gz) = 80cd7c00a42e935aa8b3cca09dfa7e0b8b285f95699ea0944a7c17a3328d01db
+SIZE (kaigi/freegateway-kaigi-0.8.22-dd57f5b210ac36cb4e11460584c18e12c9177c5f_GH0.tar.gz) = 68735017
 SHA256 (kaigi/fresh-2.0.0.tgz) = ad08397ab05f62b2b507682e23aad699cf8cc33922e0030be0cb640a23277ad7
 SIZE (kaigi/fresh-2.0.0.tgz) = 4330
 SHA256 (kaigi/function-bind-1.1.2.tgz) = 704402651b02a1454f17d445fc7dd716efc282d059407126d58ef30a47e807aa
