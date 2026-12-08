@@ -1,4 +1,4 @@
-# Locked production dependencies from Kaigi commit dd57f5b210ac36cb4e11460584c18e12c9177c5f.
+# Locked production dependencies from Kaigi commit a375b12271911004f243767a876e1803642f6839.
 # The www/mediasoup port supplies the Node API and native worker.
 # No npm lifecycle scripts are run. Duplicate versions retain lockfile paths.
 
@@ -295,7 +295,7 @@ DISTFILES+=	joi-17.13.9.tgz:npm152
 MASTER_SITES+=	https://registry.npmjs.org/jose/-/:npm153
 DISTFILES+=	jose-6.2.3.tgz:npm153
 MASTER_SITES+=	https://registry.npmjs.org/js-yaml/-/:npm154
-DISTFILES+=	js-yaml-5.5.0.tgz:npm154
+DISTFILES+=	js-yaml-5.5.1.tgz:npm154
 MASTER_SITES+=	https://registry.npmjs.org/jsdom/-/:npm297
 DISTFILES+=	jsdom-31.0.1.tgz:npm297
 MASTER_SITES+=	https://registry.npmjs.org/jsonwebtoken/-/:npm156
@@ -327,7 +327,7 @@ DISTFILES+=	math-intrinsics-1.1.0.tgz:npm168
 MASTER_SITES+=	https://registry.npmjs.org/media-typer/-/:npm170
 DISTFILES+=	media-typer-1.1.0.tgz:npm170
 MASTER_SITES+=	https://registry.npmjs.org/mediasoup-client/-/:npm171
-DISTFILES+=	mediasoup-client-3.26.0.tgz:npm171
+DISTFILES+=	mediasoup-client-3.27.0.tgz:npm171
 MASTER_SITES+=	https://registry.npmjs.org/merge-descriptors/-/:npm172
 DISTFILES+=	merge-descriptors-2.0.0.tgz:npm172
 MASTER_SITES+=	https://registry.npmjs.org/mime-db/-/:npm173
@@ -357,7 +357,7 @@ DISTFILES+=	node-domexception-1.0.0.tgz:npm186
 MASTER_SITES+=	https://registry.npmjs.org/node-fetch/-/:npm187
 DISTFILES+=	node-fetch-3.3.2.tgz:npm187
 MASTER_SITES+=	https://registry.npmjs.org/nodemailer/-/:npm188
-DISTFILES+=	nodemailer-10.6.3.tgz:npm188
+DISTFILES+=	nodemailer-10.6.4.tgz:npm188
 MASTER_SITES+=	https://registry.npmjs.org/oauth4webapi/-/:npm189
 DISTFILES+=	oauth4webapi-3.8.6.tgz:npm189
 MASTER_SITES+=	https://registry.npmjs.org/object-assign/-/:npm190
@@ -479,7 +479,7 @@ DISTFILES+=	swagger-ui-dist-5.20.2.tgz:npm249
 MASTER_SITES+=	https://registry.npmjs.org/swagger-ui-express/-/:npm250
 DISTFILES+=	swagger-ui-express-5.0.1.tgz:npm250
 MASTER_SITES+=	https://registry.npmjs.org/tar/-/:npm251
-DISTFILES+=	tar-8.1.3.tgz:npm251
+DISTFILES+=	tar-8.1.5.tgz:npm251
 MASTER_SITES+=	https://registry.npmjs.org/tldts/-/:npm252
 DISTFILES+=	tldts-7.4.9.tgz:npm252
 MASTER_SITES+=	https://registry.npmjs.org/tldts-core/-/:npm253
@@ -641,7 +641,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/es-to-primitive es-to-primitive-1.3.0.tgz \
 		node_modules/escape-html escape-html-1.0.3.tgz \
 		node_modules/etag etag-1.8.1.tgz \
-		node_modules/events-alias events-3.3.0.tgz \
+		node_modules/events events-3.3.0.tgz \
 		node_modules/express express-5.3.0.tgz \
 		node_modules/express-openid-connect express-openid-connect-3.4.0.tgz \
 		node_modules/express-openid-connect/node_modules/depd depd-1.1.2.tgz \
@@ -720,7 +720,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/isarray isarray-2.0.5.tgz \
 		node_modules/joi joi-17.13.9.tgz \
 		node_modules/jose jose-6.2.3.tgz \
-		node_modules/js-yaml js-yaml-5.5.0.tgz \
+		node_modules/js-yaml js-yaml-5.5.1.tgz \
 		node_modules/jsdom jsdom-31.0.1.tgz \
 		node_modules/jsonwebtoken jsonwebtoken-9.0.3.tgz \
 		node_modules/jsonwebtoken/node_modules/semver semver-7.7.1.tgz \
@@ -737,14 +737,14 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/lru-cache lru-cache-11.5.3.tgz \
 		node_modules/math-intrinsics math-intrinsics-1.1.0.tgz \
 		node_modules/media-typer media-typer-1.1.0.tgz \
-		node_modules/mediasoup-client mediasoup-client-3.26.0.tgz \
+		node_modules/mediasoup-client mediasoup-client-3.27.0.tgz \
 		node_modules/mime-db mime-db-1.54.0.tgz \
 		node_modules/mime-types mime-types-3.0.2.tgz \
 		node_modules/ms ms-2.1.3.tgz \
 		node_modules/negotiator negotiator-0.6.4.tgz \
 		node_modules/node-domexception node-domexception-1.0.0.tgz \
 		node_modules/node-fetch node-fetch-3.3.2.tgz \
-		node_modules/nodemailer nodemailer-10.6.3.tgz \
+		node_modules/nodemailer nodemailer-10.6.4.tgz \
 		node_modules/oauth4webapi oauth4webapi-3.8.6.tgz \
 		node_modules/object-assign object-assign-4.1.1.tgz \
 		node_modules/object-inspect object-inspect-1.13.4.tgz \
@@ -801,7 +801,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/supports-color supports-color-11.0.0.tgz \
 		node_modules/swagger-ui-dist swagger-ui-dist-5.20.2.tgz \
 		node_modules/swagger-ui-express swagger-ui-express-5.0.1.tgz \
-		node_modules/tar tar-8.1.3.tgz \
+		node_modules/tar tar-8.1.5.tgz \
 		node_modules/tldts tldts-7.4.9.tgz \
 		node_modules/tldts-core tldts-core-7.4.9.tgz \
 		node_modules/toidentifier toidentifier-1.0.1.tgz \
