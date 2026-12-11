@@ -1,4 +1,4 @@
-# Locked production dependencies from Kaigi commit b49e84f0add72c55f328ea34be280db9a61e7d43.
+# Locked production dependencies from Kaigi commit fe1a71dc262176734345f23ef10017d845279f8b.
 # The www/mediasoup port supplies the Node API and native worker.
 # No npm lifecycle scripts are run. Duplicate versions retain lockfile paths.
 
@@ -153,7 +153,7 @@ DISTFILES+=	express-5.3.0.tgz:npm083
 MASTER_SITES+=	https://registry.npmjs.org/express-openid-connect/-/:npm084
 DISTFILES+=	express-openid-connect-3.4.0.tgz:npm084
 MASTER_SITES+=	https://registry.npmjs.org/express-rate-limit/-/:npm085
-DISTFILES+=	express-rate-limit-8.7.4.tgz:npm085
+DISTFILES+=	express-rate-limit-8.7.6.tgz:npm085
 MASTER_SITES+=	https://registry.npmjs.org/fake-mediastreamtrack/-/:npm086
 DISTFILES+=	fake-mediastreamtrack-2.2.1.tgz:npm086
 MASTER_SITES+=	https://registry.npmjs.org/fetch-blob/-/:npm087
@@ -357,7 +357,7 @@ DISTFILES+=	node-domexception-1.0.0.tgz:npm186
 MASTER_SITES+=	https://registry.npmjs.org/node-fetch/-/:npm187
 DISTFILES+=	node-fetch-3.3.2.tgz:npm187
 MASTER_SITES+=	https://registry.npmjs.org/nodemailer/-/:npm188
-DISTFILES+=	nodemailer-10.6.4.tgz:npm188
+DISTFILES+=	nodemailer-10.6.6.tgz:npm188
 MASTER_SITES+=	https://registry.npmjs.org/oauth4webapi/-/:npm189
 DISTFILES+=	oauth4webapi-3.8.6.tgz:npm189
 MASTER_SITES+=	https://registry.npmjs.org/object-assign/-/:npm190
@@ -399,7 +399,7 @@ DISTFILES+=	proxy-from-env-2.1.0.tgz:npm206
 MASTER_SITES+=	https://registry.npmjs.org/punycode/-/:npm207
 DISTFILES+=	punycode-2.3.1.tgz:npm207
 MASTER_SITES+=	https://registry.npmjs.org/qs/-/:npm208
-DISTFILES+=	qs-6.17.1.tgz:npm208
+DISTFILES+=	qs-6.17.2.tgz:npm208
 MASTER_SITES+=	https://registry.npmjs.org/range-parser/-/:npm209
 DISTFILES+=	range-parser-1.2.1.tgz:npm209
 MASTER_SITES+=	https://registry.npmjs.org/raw-body/-/:npm210
@@ -551,7 +551,7 @@ DISTFILES+=	wrappy-1.0.2.tgz:npm285
 MASTER_SITES+=	https://registry.npmjs.org/@types/ws/-/:npm286
 DISTFILES+=	ws-8.18.1.tgz:npm286
 MASTER_SITES+=	https://registry.npmjs.org/ws/-/:npm287
-DISTFILES+=	ws-8.23.1.tgz:npm287
+DISTFILES+=	ws-8.23.2.tgz:npm287
 MASTER_SITES+=	https://registry.npmjs.org/xml-name-validator/-/:npm288
 DISTFILES+=	xml-name-validator-5.0.0.tgz:npm288
 MASTER_SITES+=	https://registry.npmjs.org/xmlchars/-/:npm289
@@ -647,7 +647,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/express-openid-connect/node_modules/depd depd-1.1.2.tgz \
 		node_modules/express-openid-connect/node_modules/http-errors http-errors-1.8.1.tgz \
 		node_modules/express-openid-connect/node_modules/statuses statuses-1.5.0.tgz \
-		node_modules/express-rate-limit express-rate-limit-8.7.4.tgz \
+		node_modules/express-rate-limit express-rate-limit-8.7.6.tgz \
 		node_modules/express/node_modules/accepts accepts-2.0.0.tgz \
 		node_modules/express/node_modules/merge-descriptors merge-descriptors-2.0.0.tgz \
 		node_modules/express/node_modules/negotiator negotiator-1.0.0.tgz \
@@ -744,7 +744,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/negotiator negotiator-0.6.4.tgz \
 		node_modules/node-domexception node-domexception-1.0.0.tgz \
 		node_modules/node-fetch node-fetch-3.3.2.tgz \
-		node_modules/nodemailer nodemailer-10.6.4.tgz \
+		node_modules/nodemailer nodemailer-10.6.6.tgz \
 		node_modules/oauth4webapi oauth4webapi-3.8.6.tgz \
 		node_modules/object-assign object-assign-4.1.1.tgz \
 		node_modules/object-inspect object-inspect-1.13.4.tgz \
@@ -764,7 +764,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/proxy-addr proxy-addr-2.0.8.tgz \
 		node_modules/proxy-from-env proxy-from-env-2.1.0.tgz \
 		node_modules/punycode punycode-2.3.1.tgz \
-		node_modules/qs qs-6.17.1.tgz \
+		node_modules/qs qs-6.17.2.tgz \
 		node_modules/range-parser range-parser-1.2.1.tgz \
 		node_modules/raw-body raw-body-3.0.2.tgz \
 		node_modules/readdirp readdirp-5.0.0.tgz \
@@ -833,6 +833,6 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/which-collection which-collection-1.0.2.tgz \
 		node_modules/which-typed-array which-typed-array-1.1.19.tgz \
 		node_modules/wrappy wrappy-1.0.2.tgz \
-		node_modules/ws ws-8.23.1.tgz \
+		node_modules/ws ws-8.23.2.tgz \
 		node_modules/xml-name-validator xml-name-validator-5.0.0.tgz \
 		node_modules/xmlchars xmlchars-2.2.0.tgz
