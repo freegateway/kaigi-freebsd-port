@@ -12,7 +12,7 @@ LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	mediasoup>=3.34.1:www/mediasoup \
-		node24>=0:www/node24
+		node26>=0:www/node26
 
 USES=		python:env shebangfix
 USE_GITHUB=	yes
