@@ -43,8 +43,16 @@ instance started. Startup waits for worker/HTTP readiness; failed launches retur
 nonzero. Explicit stop/status remains available for removed instances.
 
 Run `node --test tests/test-rc.cjs` to check dispatch and preflight behavior.
-The native rc.subr/daemon lifecycle and log-reopening test runs only as root on
-FreeBSD, in temporary directories with loopback-only fixture servers.
+The tests cover direct and boot-sourced invocation, including both boot action
+prefixes and single/multiple instances. The native rc.subr/daemon lifecycle and
+log-reopening test runs only as root on FreeBSD, in temporary directories with
+loopback-only fixture servers; its initial start uses the real sourced dispatcher.
+
+The service lock re-entry uses the service path supplied by rc.subr, captured
+before reading rc.conf, with an absolute direct-invocation fallback. During boot,
+$0 may name /etc/rc and must not be used as the service path. If executable bits
+were temporarily removed from the installed Kaigi rc script to isolate a boot
+loop, restore mode 0755 only after installing the corrected script.
 
 Kaigi 0.8.0 supports direct HTTPS or hostname-based HTTPS reverse proxies with
 private TCP or Unix-socket backends. See the installed INSTANCES.md and

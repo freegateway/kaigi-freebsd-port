@@ -152,21 +152,114 @@ function fixture(native = false) {
     if (native) content = content.replace('load_rc_config "$name"', `. "${root}/rc.conf"`);
     else content = content.replace('. /etc/rc.subr', `. "${stub}"`);
     if (!native) content = platformLock(content);
+    const entries = path.join(root, 'entries');
+    content = content.replace('#!/bin/sh\n', `#!/bin/sh
+printf '%s|%s\\n' "$0" "\${1:-}" >> "${entries}"
+`);
     fs.writeFileSync(script, content);
+    fs.chmodSync(script, 0o755);
+    const bootDriver = path.join(root, 'boot-driver');
+    // rc.subr runs executable service scripts by sourcing them in a subshell;
+    // $0 stays the boot driver's path, and rc_service identifies the service.
+    // On FreeBSD the native fixture uses the system's actual run_rc_script.
+    fs.writeFileSync(bootDriver, `#!/bin/sh
+        if [ "\${1:-}" = --locked ]; then
+            printf 'boot driver re-entered\\n' >&2
+            exit 88
+        fi
+        ${native ? '. /etc/rc.subr' : `run_rc_script() {
+            _file=$1
+            _arg=$2
+            rc_service="$_file"
+            (set -- "$_arg"; . "$_file")
+        }`}
+        run_rc_script "${script}" "$1"
+        result=$?
+        printf 'boot continued\\n' >> "${root}/boot-events"
+        exit "$result"
+    `);
     const capture = path.join(root, 'capture');
     const rcconf = path.join(root, 'rc.conf');
-    function run(settings, args) {
+    function run(settings, args, relative = false) {
         fs.writeFileSync(rcconf, settings);
-        return spawnSync('/bin/sh', [script, ...args], {
-            encoding: 'utf8', timeout: 15000,
+        return spawnSync('/bin/sh', [relative ? path.basename(script) : script, ...args], {
+            cwd: relative ? root : undefined, encoding: 'utf8', timeout: 15000,
             env: { PATH: process.env.PATH, TEST_RC_CONF: rcconf, TEST_CAPTURE: capture },
         });
     }
-    return { root, config, application, run, capture, script, rcconf, cleanup() { fs.rmSync(root, { recursive: true, force: true }); } };
+    function runBoot(settings, args) {
+        fs.writeFileSync(rcconf, settings);
+        return spawnSync('/bin/sh', [bootDriver, ...args], {
+            encoding: 'utf8', timeout: 15000, env: { PATH: process.env.PATH },
+        });
+    }
+    return { root, config, application, run, runBoot, entries, bootDriver, capture, script, rcconf, cleanup() { fs.rmSync(root, { recursive: true, force: true }); } };
 }
 
 test('POSIX shell syntax', () => {
     assert.equal(spawnSync('/bin/sh', ['-n', path.join(__dirname, '../files/kaigi.in')]).status, 0);
+});
+
+
+for (const action of ['faststart', 'quietstart']) {
+    for (const instances of ['staff', 'staff public']) {
+        test(`boot-sourced ${action} starts ${instances} once without re-entering the boot driver`, () => {
+            const f = fixture();
+            try {
+                const result = f.runBoot(`kaigi_enable="YES"\nkaigi_instances="${instances}"\n`, [action]);
+                assert.equal(result.status, 0, result.stderr);
+                assert.deepEqual(fs.readFileSync(f.entries, 'utf8').trim().split('\n'),
+                    [`${f.bootDriver}|${action}`, `${f.script}|--locked`]);
+                const records = fs.readFileSync(f.capture, 'utf8').trim().split('\n');
+                assert.deepEqual(records.map(line => line.split('|')[1]), instances.split(' ').map(name => `kaigi_${name}`));
+                assert(records.every(line => line.startsWith(`${action}|`)));
+                assert.equal(fs.readFileSync(path.join(f.root, 'events'), 'utf8'), 'preflight-begin\npreflight-end\n');
+                assert.equal(fs.readFileSync(path.join(f.root, 'boot-events'), 'utf8'), 'boot continued\n');
+            } finally { f.cleanup(); }
+        });
+    }
+    test(`disabled boot-sourced ${action} returns without preflight, instance dispatch or boot recursion`, () => {
+        const f = fixture();
+        try {
+            const result = f.runBoot('kaigi_enable="NO"\nkaigi_instances="staff public"\n', [action]);
+            assert.equal(result.status, 1, result.stderr);
+            assert.match(result.stdout, /service is disabled/);
+            assert.deepEqual(fs.readFileSync(f.entries, 'utf8').trim().split('\n'),
+                [`${f.bootDriver}|${action}`, `${f.script}|--locked`]);
+            assert(!fs.existsSync(f.capture));
+            assert(!fs.existsSync(path.join(f.root, 'events')));
+            assert.equal(fs.readFileSync(path.join(f.root, 'boot-events'), 'utf8'), 'boot continued\n');
+        } finally { f.cleanup(); }
+    });
+}
+
+test('boot-sourced restart contains a failed preflight without stopping instances or repeating boot', () => {
+    const f = fixture();
+    try {
+        fs.writeFileSync(path.join(f.root, 'preflight-fail'), 'fixture');
+        const result = f.runBoot('kaigi_enable="YES"\nkaigi_instances="staff public"\n', ['restart']);
+        assert.equal(result.status, 1, result.stderr);
+        assert.deepEqual(fs.readFileSync(f.entries, 'utf8').trim().split('\n'),
+            [`${f.bootDriver}|restart`, `${f.script}|--locked`]);
+        assert.equal(fs.readFileSync(path.join(f.root, 'events'), 'utf8'), 'preflight-begin\n');
+        assert(!fs.existsSync(f.capture));
+        assert.equal(fs.readFileSync(path.join(f.root, 'boot-events'), 'utf8'), 'boot continued\n');
+    } finally { f.cleanup(); }
+});
+
+test('captures the service path before rc configuration changes the working directory or rc_service', () => {
+    for (const sourced of [false, true]) {
+        const f = fixture();
+        try {
+            const settings = `kaigi_enable="YES"\nkaigi_instances="staff"\ncd "${f.application}"\nrc_service="/not/the/service"\n`;
+            const result = sourced ? f.runBoot(settings, ['faststart']) : f.run(settings, ['start'], true);
+            assert.equal(result.status, 0, result.stderr);
+            const entries = fs.readFileSync(f.entries, 'utf8').trim().split('\n');
+            assert.equal(entries[1], `${f.script}|--locked`);
+            assert.equal(entries.length, 2);
+            assert.equal(fs.readFileSync(f.capture, 'utf8').trim().split('\n').length, 1);
+        } finally { f.cleanup(); }
+    }
 });
 
 test('launches with the canonical paths supplied by the validated plan', () => {
@@ -398,7 +491,7 @@ test('native rc.subr and daemon: stopping/restarting one instance preserves the 
         assert.fail('Timed out waiting for daemon');
     }
     try {
-        assert.equal(f.run(settings, ['start']).status, 0);
+        assert.equal(f.runBoot(settings, ['faststart']).status, 0);
         await waitFor(() => pid('staff') > 0 && pid('public') > 0);
         const publicPid = pid('public');
         assert.equal(f.run(settings, ['status', 'staff']).status, 0);
