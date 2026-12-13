@@ -4,6 +4,14 @@
 # REQUIRE: LOGIN NETWORKING
 # KEYWORD: shutdown
 
+# rc.subr sources this file during boot, so $0 may be /etc/rc. Preserve the
+# service path before rc.conf can change rc_service or the working directory.
+kaigi_script="${rc_service:-$0}"
+case "${kaigi_script}" in
+	/*) ;;
+	*) kaigi_script="$(pwd -P)/${kaigi_script}" ;;
+esac
+
 kaigi_locked=NO
 if [ "${1:-}" = --locked ]; then
 	kaigi_locked=YES
@@ -360,7 +368,7 @@ case "${kaigi_operation}" in
 				echo 'kaigi: /var/run/kaigi/service.lock must not be a symlink; inspect the runtime directory'
 				exit 1
 			fi
-			exec /usr/bin/env -i PATH=/sbin:/bin:/usr/sbin:/usr/bin:%%LOCALBASE%%/bin /usr/bin/lockf -k -t 30 /var/run/kaigi/service.lock /bin/sh "$0" --locked "${kaigi_action}" "${2:-}"
+			exec /usr/bin/env -i PATH=/sbin:/bin:/usr/sbin:/usr/bin:%%LOCALBASE%%/bin /usr/bin/lockf -k -t 30 /var/run/kaigi/service.lock /bin/sh "${kaigi_script}" --locked "${kaigi_action}" "${2:-}"
 		fi
 		;;
 esac
