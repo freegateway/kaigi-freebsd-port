@@ -24,12 +24,12 @@ name="kaigi"
 rcvar="kaigi_enable"
 load_rc_config "$name"
 
-: ${kaigi_enable:="NO"}
-: ${kaigi_instances:=""}
-: ${kaigi_daemon_user:="kaigi"}
-: ${kaigi_daemon_group:="kaigi"}
-: ${kaigi_start_timeout:="30"}
-: ${NODE_ENV:="production"}
+: "${kaigi_enable:=NO}"
+: "${kaigi_instances:=}"
+: "${kaigi_daemon_user:=kaigi}"
+: "${kaigi_daemon_group:=kaigi}"
+: "${kaigi_start_timeout:=30}"
+: "${NODE_ENV:=production}"
 export NODE_ENV
 
 kaigi_action="${1:-}"
