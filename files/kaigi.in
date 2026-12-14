@@ -18,6 +18,8 @@ if [ "${1:-}" = --locked ]; then
 	shift
 fi
 
+# FreeBSD sh validates rc.subr; ShellCheck cannot parse its dynamic tests.
+# shellcheck source=/dev/null
 . /etc/rc.subr
 
 name="kaigi"
@@ -136,6 +138,8 @@ kaigi_directory()
 	install -d -m "$2" -o "$3" -g "$4" "$1" || { kaigi_fail "cannot create/verify directory $1 (owner $3:$4, mode $2); check parent permissions and filesystem space"; return 1; }
 }
 
+# Called by kaigi_guarded_precmd, which rc.subr invokes as start_precmd.
+# shellcheck disable=SC2329
 kaigi_precmd()
 {
 	id "${kaigi_run_user}" >/dev/null 2>&1 || { kaigi_fail "service user ${kaigi_run_user} does not exist; create it or correct the instance daemon_user setting"; return 1; }
@@ -212,6 +216,8 @@ kaigi_precmd()
 	cd "%%WWWDIR%%" || { kaigi_fail "cannot enter application directory %%WWWDIR%%; verify the package and directory permissions"; return 1; }
 }
 
+# Called by session cleanup reached through rc.subr's lifecycle hooks.
+# shellcheck disable=SC2329
 kaigi_stopped()
 {
 	# Refuse cleanup even for an unexpected live process in either PID file.
@@ -228,6 +234,8 @@ kaigi_stopped()
 	done
 }
 
+# Registered as stop_postcmd and also used by startup session cleanup.
+# shellcheck disable=SC2329
 kaigi_session_remove()
 {
 	kaigi_stopped || return 1
@@ -241,6 +249,8 @@ kaigi_session_remove()
 	rm -rf -- "${kaigi_session_dir}"
 }
 
+# Called by kaigi_precmd through rc.subr's start_precmd hook.
+# shellcheck disable=SC2329
 kaigi_session_reset()
 {
 	kaigi_session_remove || return 1
@@ -254,6 +264,8 @@ kaigi_session_reset()
 	kaigi_directory "${kaigi_session_dir}" 0750 "${kaigi_run_user}" "${kaigi_run_group}"
 }
 
+# Called by kaigi_started through rc.subr's start_postcmd hook.
+# shellcheck disable=SC2329
 kaigi_ready_cleanup()
 {
 	[ -n "${kaigi_ready_dir:-}" ] || return 0
@@ -266,6 +278,8 @@ kaigi_ready_cleanup()
 	kaigi_ready_dir=""
 }
 
+# Registered as start_precmd; rc.subr invokes it indirectly.
+# shellcheck disable=SC2329
 kaigi_guarded_precmd()
 {
 	# rc.subr's force prefix can ignore a hook's failure. Exit this instance's
@@ -273,6 +287,8 @@ kaigi_guarded_precmd()
 	kaigi_precmd || exit 1
 }
 
+# Registered as start_postcmd; rc.subr invokes it indirectly.
+# shellcheck disable=SC2329
 kaigi_started()
 {
 	if "%%LOCALBASE%%/bin/node" "%%WWWDIR%%/app/src/StartupSafety.js" wait "${KAIGI_READY_FILE}" "${pidfile}" "${KAIGI_STARTUP_NONCE}" "${kaigi_start_timeout}"; then
@@ -314,6 +330,8 @@ kaigi_run_instance()
 	eval "kaigi_run_user=\${kaigi_${KAIGI_INSTANCE}_daemon_user:-\$kaigi_run_user}"
 	eval "kaigi_run_group=\${kaigi_${KAIGI_INSTANCE}_daemon_group:-\$kaigi_run_group}"
 	export KAIGI_STATE_DIR
+	# rc.subr reads this enable-variable name in run_rc_command.
+	# shellcheck disable=SC2034
 	rcvar="kaigi_enable"
 	pidfile="${kaigi_run_dir}/kaigi.pid"
 	kaigi_supervisor_pidfile="${kaigi_run_dir}/daemon.pid"
@@ -331,15 +349,25 @@ kaigi_run_instance()
 			exit 1
 		fi
 	fi
+	# rc.subr uses this executable for its default lifecycle methods.
+	# shellcheck disable=SC2034
 	command="/usr/sbin/daemon"
+	# rc.subr supplies these arguments when launching command.
+	# shellcheck disable=SC2034
 	command_args="-f -H -p ${pidfile} -P ${kaigi_supervisor_pidfile} -o ${kaigi_log_dir}/kaigi.log %%LOCALBASE%%/bin/node app/src/ServiceStartup.js"
 	KAIGI_SOURCE_URL="%%KAIGI_SOURCE_URL%%"
 	KAIGI_RUN_USER="${kaigi_run_user}"
 	KAIGI_RUN_GROUP="${kaigi_run_group}"
 	export KAIGI_RUN_USER KAIGI_RUN_GROUP
 	export KAIGI_INSTANCE KAIGI_CONFIG_DIR KAIGI_SOURCE_URL
+	# rc.subr invokes this hook before starting the instance.
+	# shellcheck disable=SC2034
 	start_precmd="kaigi_guarded_precmd"
+	# rc.subr invokes this hook after launching the instance.
+	# shellcheck disable=SC2034
 	start_postcmd="kaigi_started"
+	# rc.subr invokes this hook after stopping the instance.
+	# shellcheck disable=SC2034
 	stop_postcmd="kaigi_session_remove"
 	kaigi_start_failed=NO
 	if [ "${kaigi_operation}" = restart ]; then

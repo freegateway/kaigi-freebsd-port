@@ -48,6 +48,18 @@ prefixes and single/multiple instances. The native rc.subr/daemon lifecycle and
 log-reopening test runs only as root on FreeBSD, in temporary directories with
 loopback-only fixture servers; its initial start uses the real sourced dispatcher.
 
+For static checks in the port checkout, run
+`/bin/sh -n files/kaigi.in && shellcheck --shell=sh --enable=quote-safe-variables files/kaigi.in`.
+For the installed service, run
+`/bin/sh -n /usr/local/etc/rc.d/kaigi && shellcheck --shell=sh --enable=quote-safe-variables /usr/local/etc/rc.d/kaigi`.
+Install ShellCheck from `devel/hs-ShellCheck` (`pkg install hs-ShellCheck`).
+The source directive excludes rc.subr from ShellCheck analysis because its
+dynamic tests are not understood by ShellCheck; FreeBSD sh remains the syntax
+authority. Documented directives on individual callback definitions and framework
+assignments suppress only verified indirect-use diagnostics. Do not add global
+SC2034/SC2329 exclusions: new unused variables and functions should remain visible.
+These checks complement the lifecycle tests; they do not validate boot behavior.
+
 The service lock re-entry uses the service path supplied by rc.subr, captured
 before reading rc.conf, with an absolute direct-invocation fallback. During boot,
 $0 may name /etc/rc and must not be used as the service path. If executable bits
