@@ -27,7 +27,7 @@ LDAP support is included, disabled by default; configure ldap/ldap.conf and
 ldap/group-meetings.json before setting LDAP_ENABLED=true.
 
 Select the instances to start with kaigi_instances in rc.conf. Each needs
-its own configuration directory, WebSocket/public URL and disjoint media ports.
+its own configuration directory, WebSocket/public URL and non-overlapping WebRTC ports.
 After configuring both example instances, enable and start Kaigi:
     sysrc kaigi_enable="YES"
     sysrc kaigi_instances="staff customers"
