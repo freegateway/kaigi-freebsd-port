@@ -1,45 +1,47 @@
 [
 { type: install
   message: <<EOM
-The package creates and verifies kaigi:kaigi. Stop existing instances and
-migrate writable state ownership before switching from www. Keep credentials
-root-owned; LDAP bind secrets must be mode 0600.
+The package creates and verifies kaigi:kaigi. Keep credentials root-owned;
+LDAP bind secrets must be mode 0600.
 
 Kaigi has been installed under %%WWWDIR%%.
 See %%DOCSDIR%%/BASELINE.md for source provenance.
 
-Enable and start the independent Kaigi service:
-    sysrc kaigi_enable="YES"
-    sysrc kaigi_instances="staff"
-    service kaigi start
+Kaigi supports one or more named instances, each with its own configuration
+and network allocations. For example, you can create staff and customers
+instances for separate groups of users.
 
-First copy %%PREFIX%%/etc/kaigi/example to a new named directory
-such as %%PREFIX%%/etc/kaigi/staff. Follow its README to rename
-the required .sample files and configure accounts and network allocations.
+To create an instance, first copy %%PREFIX%%/etc/kaigi/example to a new
+named directory, such as %%PREFIX%%/etc/kaigi/staff. Follow its README
+to rename the required .sample files and configure accounts and network
+allocations. Repeat for %%PREFIX%%/etc/kaigi/customers to create the
+second example instance.
+
 Configure TLS for direct HTTPS, or an explicit trusted HTTPS proxy backend.
-There is no default instance. No example directory is automatically enabled.
-Every instance's configuration belongs under etc/kaigi/NAME.
 Protect credentials and TLS keys.
+
+There is no default instance. No example directory is automatically enabled.
+Every instance's configuration belongs under %%PREFIX%%/etc/kaigi/NAME.
+
 LDAP support is included, disabled by default; configure ldap/ldap.conf and
 ldap/group-meetings.json before setting LDAP_ENABLED=true.
-MiroTalk may coexist using its own service and settings.
-Choose distinct listener addresses or ports when running both services.
-Named Kaigi instances are selected with kaigi_instances in rc.conf. Each needs
-its own configuration directory, web socket/public URL and disjoint media ports.
+
+Select the instances to start with kaigi_instances in rc.conf. Each needs
+its own configuration directory, WebSocket/public URL and disjoint media ports.
+After configuring both example instances, enable and start Kaigi:
+    sysrc kaigi_enable="YES"
+    sysrc kaigi_instances="staff customers"
+    service kaigi start
+
 Proxy mode supports hostname routing, not URL prefixes, over private TCP or
 Unix sockets. See %%DOCSDIR%%/INSTANCES.md for forwarding and permissions.
-See the NAMED INSTANCES section of kaigi(8) before enabling this mode.
 
-See kaigi(8), kaigi.conf(5), kaigi-ldap.conf(5), and
-%%DOCSDIR%%/BASELINE.md for the pending release validation gates.
+For configuration, authentication and service management instructions,
+see kaigi(8), kaigi.conf(5) and kaigi-ldap.conf(5). The NAMED INSTANCES
+section of kaigi(8) explains instance configuration and service commands.
+
 The fail2ban filter and PF/IPFW setup instructions are in
 %%PREFIX%%/share/kaigi/fail2ban/ (kaigi.conf and README.txt).
-
-Before public deployment, run make corresponding-source and publish the
-result at %%KAIGI_SOURCE_URL%%. This target collects the application and
-locked npm inputs; inherited RNNoise source/rebuild provenance remains
-a separate release gate. Add the matching mediasoup port and complete
-Corresponding Source inputs for the actual deployed combination.
 EOM
 }
 ]
