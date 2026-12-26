@@ -1,5 +1,5 @@
 PORTNAME=	kaigi
-DISTVERSION=	0.8.30
+DISTVERSION=	0.8.31
 CATEGORIES=	www
 DIST_SUBDIR=	${PORTNAME}
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
@@ -11,13 +11,13 @@ WWW=		https://github.com/freegateway/kaigi
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	mediasoup>=3.34.1:www/mediasoup \
+RUN_DEPENDS=	mediasoup>=3.40.0:www/mediasoup \
 		node26>=0:www/node26
 
 USES=		python:env shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	freegateway
-GH_TAGNAME=	9a78ba6a0d67b85f67de264b7e17ffae52d00a49
+GH_TAGNAME=	bdc991103dac69ee2b7d53bbcf1e22ab475a6348
 
 ETCDIR=		${PREFIX}/etc/kaigi
 WWWDIR=		${PREFIX}/www/kaigi

@@ -1,4 +1,4 @@
-# Locked production dependencies from Kaigi commit 9a78ba6a0d67b85f67de264b7e17ffae52d00a49.
+# Locked production dependencies from Kaigi commit bdc991103dac69ee2b7d53bbcf1e22ab475a6348.
 # The www/mediasoup port supplies the Node API and native worker.
 # No npm lifecycle scripts are run. Duplicate versions retain lockfile paths.
 
@@ -27,7 +27,7 @@ DISTFILES+=	asynckit-0.4.0.tgz:npm010
 MASTER_SITES+=	https://registry.npmjs.org/available-typed-arrays/-/:npm011
 DISTFILES+=	available-typed-arrays-1.0.7.tgz:npm011
 MASTER_SITES+=	https://registry.npmjs.org/awaitqueue/-/:npm012
-DISTFILES+=	awaitqueue-3.3.1.tgz:npm012
+DISTFILES+=	awaitqueue-3.4.0.tgz:npm012
 MASTER_SITES+=	https://registry.npmjs.org/axios/-/:npm013
 DISTFILES+=	axios-1.20.0.tgz:npm013
 MASTER_SITES+=	https://registry.npmjs.org/base64url/-/:npm014
@@ -109,7 +109,7 @@ DISTFILES+=	depd-2.0.0.tgz:npm060
 MASTER_SITES+=	https://registry.npmjs.org/destroy/-/:npm061
 DISTFILES+=	destroy-1.2.0.tgz:npm061
 MASTER_SITES+=	https://registry.npmjs.org/dompurify/-/:npm063
-DISTFILES+=	dompurify-3.5.1.tgz:npm063
+DISTFILES+=	dompurify-3.5.2.tgz:npm063
 MASTER_SITES+=	https://registry.npmjs.org/dotenv/-/:npm064
 DISTFILES+=	dotenv-18.0.8.tgz:npm064
 MASTER_SITES+=	https://registry.npmjs.org/dunder-proto/-/:npm065
@@ -155,7 +155,7 @@ DISTFILES+=	express-openid-connect-3.4.0.tgz:npm084
 MASTER_SITES+=	https://registry.npmjs.org/express-rate-limit/-/:npm085
 DISTFILES+=	express-rate-limit-8.7.6.tgz:npm085
 MASTER_SITES+=	https://registry.npmjs.org/fake-mediastreamtrack/-/:npm086
-DISTFILES+=	fake-mediastreamtrack-2.2.1.tgz:npm086
+DISTFILES+=	fake-mediastreamtrack-2.3.0.tgz:npm086
 MASTER_SITES+=	https://registry.npmjs.org/fetch-blob/-/:npm087
 DISTFILES+=	fetch-blob-3.2.0.tgz:npm087
 MASTER_SITES+=	https://registry.npmjs.org/finalhandler/-/:npm088
@@ -195,7 +195,7 @@ DISTFILES+=	globalthis-1.0.4.tgz:npm105
 MASTER_SITES+=	https://registry.npmjs.org/gopd/-/:npm106
 DISTFILES+=	gopd-1.2.0.tgz:npm106
 MASTER_SITES+=	https://registry.npmjs.org/h264-profile-level-id/-/:npm107
-DISTFILES+=	h264-profile-level-id-2.3.3.tgz:npm107
+DISTFILES+=	h264-profile-level-id-2.4.0.tgz:npm107
 MASTER_SITES+=	https://registry.npmjs.org/has-bigints/-/:npm108
 DISTFILES+=	has-bigints-1.1.0.tgz:npm108
 MASTER_SITES+=	https://registry.npmjs.org/has-property-descriptors/-/:npm109
@@ -327,7 +327,7 @@ DISTFILES+=	math-intrinsics-1.1.0.tgz:npm168
 MASTER_SITES+=	https://registry.npmjs.org/media-typer/-/:npm170
 DISTFILES+=	media-typer-1.1.0.tgz:npm170
 MASTER_SITES+=	https://registry.npmjs.org/mediasoup-client/-/:npm171
-DISTFILES+=	mediasoup-client-3.27.0.tgz:npm171
+DISTFILES+=	mediasoup-client-3.29.2.tgz:npm171
 MASTER_SITES+=	https://registry.npmjs.org/merge-descriptors/-/:npm172
 DISTFILES+=	merge-descriptors-2.0.0.tgz:npm172
 MASTER_SITES+=	https://registry.npmjs.org/mime-db/-/:npm173
@@ -357,7 +357,7 @@ DISTFILES+=	node-domexception-1.0.0.tgz:npm186
 MASTER_SITES+=	https://registry.npmjs.org/node-fetch/-/:npm187
 DISTFILES+=	node-fetch-3.3.2.tgz:npm187
 MASTER_SITES+=	https://registry.npmjs.org/nodemailer/-/:npm188
-DISTFILES+=	nodemailer-10.6.7.tgz:npm188
+DISTFILES+=	nodemailer-10.6.10.tgz:npm188
 MASTER_SITES+=	https://registry.npmjs.org/oauth4webapi/-/:npm189
 DISTFILES+=	oauth4webapi-3.8.6.tgz:npm189
 MASTER_SITES+=	https://registry.npmjs.org/object-assign/-/:npm190
@@ -479,7 +479,7 @@ DISTFILES+=	swagger-ui-dist-5.20.2.tgz:npm249
 MASTER_SITES+=	https://registry.npmjs.org/swagger-ui-express/-/:npm250
 DISTFILES+=	swagger-ui-express-5.0.1.tgz:npm250
 MASTER_SITES+=	https://registry.npmjs.org/tar/-/:npm251
-DISTFILES+=	tar-8.1.5.tgz:npm251
+DISTFILES+=	tar-8.2.1.tgz:npm251
 MASTER_SITES+=	https://registry.npmjs.org/tldts/-/:npm252
 DISTFILES+=	tldts-7.4.9.tgz:npm252
 MASTER_SITES+=	https://registry.npmjs.org/tldts-core/-/:npm253
@@ -587,7 +587,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/async-mutex async-mutex-0.5.0.tgz \
 		node_modules/asynckit asynckit-0.4.0.tgz \
 		node_modules/available-typed-arrays available-typed-arrays-1.0.7.tgz \
-		node_modules/awaitqueue awaitqueue-3.3.1.tgz \
+		node_modules/awaitqueue awaitqueue-3.4.0.tgz \
 		node_modules/axios axios-1.20.0.tgz \
 		node_modules/base64url base64url-3.0.1.tgz \
 		node_modules/bcp-47 bcp-47-2.1.2.tgz \
@@ -623,7 +623,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/delayed-stream delayed-stream-1.0.0.tgz \
 		node_modules/depd depd-2.0.0.tgz \
 		node_modules/destroy destroy-1.2.0.tgz \
-		node_modules/dompurify dompurify-3.5.1.tgz \
+		node_modules/dompurify dompurify-3.5.2.tgz \
 		node_modules/dotenv dotenv-18.0.8.tgz \
 		node_modules/dunder-proto dunder-proto-1.0.1.tgz \
 		node_modules/ecdsa-sig-formatter ecdsa-sig-formatter-1.0.11.tgz \
@@ -651,7 +651,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/express/node_modules/accepts accepts-2.0.0.tgz \
 		node_modules/express/node_modules/merge-descriptors merge-descriptors-2.0.0.tgz \
 		node_modules/express/node_modules/negotiator negotiator-1.0.0.tgz \
-		node_modules/fake-mediastreamtrack fake-mediastreamtrack-2.2.1.tgz \
+		node_modules/fake-mediastreamtrack fake-mediastreamtrack-2.3.0.tgz \
 		node_modules/fetch-blob fetch-blob-3.2.0.tgz \
 		node_modules/finalhandler finalhandler-2.1.0.tgz \
 		node_modules/flatbuffers flatbuffers-25.9.23.tgz \
@@ -672,7 +672,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/get-symbol-description get-symbol-description-1.1.0.tgz \
 		node_modules/globalthis globalthis-1.0.4.tgz \
 		node_modules/gopd gopd-1.2.0.tgz \
-		node_modules/h264-profile-level-id h264-profile-level-id-2.3.3.tgz \
+		node_modules/h264-profile-level-id h264-profile-level-id-2.4.0.tgz \
 		node_modules/has-bigints has-bigints-1.1.0.tgz \
 		node_modules/has-property-descriptors has-property-descriptors-1.0.2.tgz \
 		node_modules/has-proto has-proto-1.2.0.tgz \
@@ -737,14 +737,14 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/lru-cache lru-cache-11.5.3.tgz \
 		node_modules/math-intrinsics math-intrinsics-1.1.0.tgz \
 		node_modules/media-typer media-typer-1.1.0.tgz \
-		node_modules/mediasoup-client mediasoup-client-3.27.0.tgz \
+		node_modules/mediasoup-client mediasoup-client-3.29.2.tgz \
 		node_modules/mime-db mime-db-1.54.0.tgz \
 		node_modules/mime-types mime-types-3.0.2.tgz \
 		node_modules/ms ms-2.1.3.tgz \
 		node_modules/negotiator negotiator-0.6.4.tgz \
 		node_modules/node-domexception node-domexception-1.0.0.tgz \
 		node_modules/node-fetch node-fetch-3.3.2.tgz \
-		node_modules/nodemailer nodemailer-10.6.7.tgz \
+		node_modules/nodemailer nodemailer-10.6.10.tgz \
 		node_modules/oauth4webapi oauth4webapi-3.8.6.tgz \
 		node_modules/object-assign object-assign-4.1.1.tgz \
 		node_modules/object-inspect object-inspect-1.13.4.tgz \
@@ -801,7 +801,7 @@ _NPM_MODULES=	node_modules/@exodus/bytes bytes-1.16.0.tgz \
 		node_modules/supports-color supports-color-11.0.0.tgz \
 		node_modules/swagger-ui-dist swagger-ui-dist-5.20.2.tgz \
 		node_modules/swagger-ui-express swagger-ui-express-5.0.1.tgz \
-		node_modules/tar tar-8.1.5.tgz \
+		node_modules/tar tar-8.2.1.tgz \
 		node_modules/tldts tldts-7.4.9.tgz \
 		node_modules/tldts-core tldts-core-7.4.9.tgz \
 		node_modules/toidentifier toidentifier-1.0.1.tgz \
